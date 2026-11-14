@@ -21,6 +21,9 @@ public:
     array_sequence(const array_sequence& other) = default;
     array_sequence(array_sequence&& other) = default;
 
+    bool operator==(const array_sequence<T>& other) const;
+    bool operator!=(const array_sequence<T>& other) const;
+
     ~array_sequence() override = default;
 
     array_sequence& operator=(const array_sequence&) = default;
@@ -283,4 +286,14 @@ std::pair<array_sequence<T>, array_sequence<U>> unzip(const array_sequence<std::
     }
 
     return {first, second};
+}
+
+template<class T>
+bool array_sequence<T>::operator==(const array_sequence<T>& other) const {
+    return items == other.items;
+}
+
+template<class T>
+bool array_sequence<T>::operator!=(const array_sequence<T>& other) const {
+    return !(*this == other);
 }

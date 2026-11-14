@@ -29,6 +29,9 @@ public:
     dynamic_array<T>& operator=(dynamic_array<T>&& other) noexcept;
     dynamic_array<T>& operator=(const dynamic_array<T>& other);
 
+    bool operator==(const dynamic_array<T>& other) const;
+    bool operator!=(const dynamic_array<T>& other) const;
+
     size_t size() const noexcept;
 
     T& operator[](size_t index);
@@ -307,4 +310,21 @@ typename dynamic_array<T>::iterator dynamic_array<T>::end() noexcept {
 template<class T>
 typename dynamic_array<T>::const_iterator dynamic_array<T>::end() const noexcept {
     return items + size_;
+}
+
+template<class T>
+bool dynamic_array<T>::operator==(const dynamic_array<T>& other) const {
+    if (size_ != other.size_)
+        return false;
+
+    for (size_t i = 0; i < size_; ++i)
+        if (!(items[i] == other.items[i]))
+            return false;
+
+    return true;
+}
+
+template<class T>
+bool dynamic_array<T>::operator!=(const dynamic_array<T>& other) const {
+    return !(*this == other);
 }
