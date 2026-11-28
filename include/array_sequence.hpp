@@ -75,8 +75,9 @@ public:
     template<std::predicate<T> P>
     array_sequence<T> filter(P pred) const;
 
-    template<std::invocable<T, T> F>
-    T reduce(F func, T init) const;
+    template<class U, class F>
+    requires std::invocable<F, U, T>
+    U reduce(F func, U init) const;
 
     template<class U>
     array_sequence<std::pair<T, U>> zip(const array_sequence<U>& other) const;
@@ -252,9 +253,10 @@ array_sequence<T> array_sequence<T>::filter(P pred) const {
 }
 
 template<class T>
-template<std::invocable<T, T> F>
-T array_sequence<T>::reduce(F func, T init) const {
-    T result = init;
+template<class U, class F>
+requires std::invocable<F, U, T>
+U array_sequence<T>::reduce(F func, U init) const {
+    U result = std::move(init);
 
     for (auto el : *this)
         result = func(result, el);
