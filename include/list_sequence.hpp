@@ -2,6 +2,8 @@
 
 #include <initializer_list>
 #include <utility>
+#include <concepts>
+#include <ranges>
 #include "sequence.hpp"
 #include "linked_list.hpp"
 
@@ -78,6 +80,10 @@ public:
 
     template<class U>
     list_sequence<std::pair<T, U>> zip(const list_sequence<U>& other) const;
+
+    template<std::ranges::input_range R>
+    requires std::constructible_from<T, std::ranges::range_reference_t<R>>
+    explicit list_sequence(R&& range);
 };
 
 template<class T>
@@ -285,4 +291,11 @@ std::pair<list_sequence<T>, list_sequence<U>> unzip(const list_sequence<std::pai
     }
 
     return {first, second};
+}
+
+template<class T>
+template<std::ranges::input_range R>
+requires std::constructible_from<T, std::ranges::range_reference_t<R>>
+list_sequence<T>::list_sequence(R&& range) {
+    for (auto&& el : range) items.push_back(std::forward<decltype(el)>(el));
 }

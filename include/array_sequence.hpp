@@ -2,6 +2,8 @@
 
 #include <initializer_list>
 #include <utility>
+#include <concepts>
+#include <ranges>
 #include "sequence.hpp"
 #include "dynamic_array.hpp"
 
@@ -81,6 +83,10 @@ public:
 
     template<class U>
     array_sequence<std::pair<T, U>> zip(const array_sequence<U>& other) const;
+
+    template<std::ranges::input_range R>
+    requires std::constructible_from<T, std::ranges::range_reference_t<R>>
+    explicit array_sequence(R&& range);
 };
 
 template<class T>
@@ -298,4 +304,11 @@ bool array_sequence<T>::operator==(const array_sequence<T>& other) const {
 template<class T>
 bool array_sequence<T>::operator!=(const array_sequence<T>& other) const {
     return !(*this == other);
+}
+
+template<class T>
+template<std::ranges::input_range R>
+requires std::constructible_from<T, std::ranges::range_reference_t<R>>
+array_sequence<T>::array_sequence(R&& range) {
+    for (auto&& el : range) items.push_back(std::forward<decltype(el)>(el));
 }
