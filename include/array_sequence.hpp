@@ -233,6 +233,7 @@ void array_sequence<T>::insert(size_t index, T&& value) {
 template<class T>
 void array_sequence<T>::remove(size_t index) {
     if (index >= size_) throw std::out_of_range("out of range");
+    T removed(std::move(items[index]));
 
     for (size_t i = index; i + 1 < size_; ++i) items.set(i, std::move(items[i + 1]));
 
