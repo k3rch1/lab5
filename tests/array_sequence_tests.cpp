@@ -1,4 +1,6 @@
 #include <gtest/gtest.h>
+#include <queue>
+#include <functional>
 
 #include "array_sequence.hpp"
 
@@ -293,4 +295,29 @@ TEST(array_sequence, remove) {
 
     for (auto i = 0; i < 3; ++i)
         EXPECT_EQ(seq[i], expected[i]);
+}
+
+TEST(array_sequence, priority_queue) {
+    std::priority_queue<int, array_sequence<int>, std::greater<int>> queue;
+
+    int value = 5;
+
+    queue.push(value); // lvalue
+    queue.push(2);     // rvalue
+    queue.push(8);
+    queue.push(1);
+    queue.push(3);
+
+    EXPECT_EQ(queue.size(), 5);
+
+    int expected[] = {1, 2, 3, 5, 8};
+
+    for (int i = 0; i < 5; ++i) {
+        ASSERT_FALSE(queue.empty());
+        EXPECT_EQ(queue.top(), expected[i]);
+        queue.pop();
+    }
+
+    EXPECT_TRUE(queue.empty());
+    EXPECT_EQ(queue.size(), 0);
 }

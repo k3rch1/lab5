@@ -16,6 +16,16 @@ private:
     void reserve(size_t new_capacity);
     void ensure_capacity();
 public:
+    using value_type = T;
+    using size_type = std::size_t;
+    using difference_type = std::ptrdiff_t;
+
+    using reference = T&;
+    using const_reference = const T&;
+
+    using iterator = typename dynamic_array<T>::iterator;
+    using const_iterator = typename dynamic_array<T>::const_iterator;
+
     array_sequence() = default;
     explicit array_sequence(size_t count);
     array_sequence(const T* items, size_t count);
@@ -63,6 +73,11 @@ public:
     void insert(size_t index, T&& value) override;
 
     void remove(size_t index) override;
+
+    void push_back(const T& value);
+    void push_back(T&& value);
+
+    void pop_back();
 
     void clear() override;
 
@@ -389,4 +404,21 @@ array_sequence<T>& array_sequence<T>::operator=(array_sequence<T>&& other) noexc
     }
 
     return *this;
+}
+
+template<class T>
+void array_sequence<T>::push_back(const T& value) {
+    append(value);
+}
+
+template<class T>
+void array_sequence<T>::push_back(T&& value) {
+    append(std::move(value));
+}
+
+template<class T>
+void array_sequence<T>::pop_back() {
+    if (empty()) throw std::out_of_range("pop_back from empty array_sequence");
+
+    remove(size_ - 1);
 }
