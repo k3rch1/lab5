@@ -40,6 +40,8 @@ public:
     bool operator==(const array_sequence<T>& other) const;
     bool operator!=(const array_sequence<T>& other) const;
 
+    bool operator<(const array_sequence<T>& other) const;
+
     ~array_sequence() override = default;
 
     array_sequence& operator=(const array_sequence&) = default;
@@ -421,4 +423,14 @@ void array_sequence<T>::pop_back() {
     if (empty()) throw std::out_of_range("pop_back from empty array_sequence");
 
     remove(size_ - 1);
+}
+
+template<class T>
+bool array_sequence<T>::operator<(const array_sequence<T>& other) const {
+    for (size_t i = 0; i < size_ && i < other.size_; ++i) {
+        if (items[i] < other.items[i]) return true;
+        if (other.items[i] < items[i]) return false;
+    }
+
+    return size_ < other.size_;
 }

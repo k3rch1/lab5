@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include <queue>
 #include <functional>
+#include <set>
 
 #include "array_sequence.hpp"
 
@@ -320,4 +321,24 @@ TEST(array_sequence, priority_queue) {
 
     EXPECT_TRUE(queue.empty());
     EXPECT_EQ(queue.size(), 0);
+}
+
+TEST(array_sequence, lexicographical_order) {
+    array_sequence<size_t> a = {1, 2};
+    array_sequence<size_t> b = {1, 3};
+    array_sequence<size_t> c = {1, 2, 0};
+
+    EXPECT_TRUE(a < b);
+    EXPECT_TRUE(a < c);
+    EXPECT_FALSE(b < a);
+    EXPECT_FALSE(c < a);
+    EXPECT_FALSE(a < a);
+
+    std::set<array_sequence<size_t>> paths;
+
+    EXPECT_TRUE(paths.insert(a).second);
+    EXPECT_TRUE(paths.insert(b).second);
+    EXPECT_FALSE(paths.insert(a).second);
+
+    EXPECT_EQ(paths.size(), 2);
 }
